@@ -1,0 +1,17 @@
+{
+  "name": "arianet",
+  "description": "Official Arianet plugins for Claude Code: connect your Arianet cloud account and build and deploy on Arianet BaaS.",
+  "owner": {
+    "name": "Arianet",
+    "email": "support@ariaservice.net",
+    "url": "https://ariaservice.net"
+  },
+  "plugins": [
+    {
+      "name": "arianet",
+      "source": "./plugins/arianet",
+      "description": "Arianet remote MCP server (OAuth sign-in, no token to copy) plus skills for building and deploying apps on Arianet BaaS and reading your Arianet account.",
+      "category": "cloud"
+    }
+  ]
+}

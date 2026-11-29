@@ -1,0 +1,36 @@
+name: Publish to the MCP Registry
+
+# Publishes server.json as net.ariaservice/arianet to https://registry.modelcontextprotocol.io.
+# Ownership of the net.ariaservice namespace is proven with DNS: the apex TXT record
+#   ariaservice.net. IN TXT "v=MCPv1; k=ed25519; p=<public key>"
+# must exist, and the matching Ed25519 private key (hex) is the MCP_REGISTRY_PRIVATE_KEY secret.
+# Run it by hand after changing server.json (bump "version" first: a version can be published once).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" \
+            | tar xz mcp-publisher
+          ./mcp-publisher --version
+
+      - name: Validate server.json
+        run: ./mcp-publisher validate server.json
+
+      - name: Log in with the ariaservice.net DNS record
+        env:
+          MCP_REGISTRY_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
+        run: ./mcp-publisher login dns --domain ariaservice.net --private-key "$MCP_REGISTRY_PRIVATE_KEY"
+
+      - name: Publish
+        run: ./mcp-publisher publish server.json

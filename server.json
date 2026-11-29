@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "net.ariaservice/arianet",
+  "title": "Arianet",
+  "description": "Arianet cloud: servers, VPS, hosting, BaaS, costs and the full Arianet API, with OAuth sign-in.",
+  "version": "0.1.0",
+  "websiteUrl": "https://docs.ariaservice.net/en/ai-assistants",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/ariaservice/arianet-ai/main/assets/arianet-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.ariaservice.net/mcp"
+    }
+  ]
+}

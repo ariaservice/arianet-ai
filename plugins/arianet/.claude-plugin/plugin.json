@@ -1,0 +1,23 @@
+{
+  "name": "arianet",
+  "displayName": "Arianet",
+  "version": "0.1.0",
+  "description": "Work on your Arianet cloud account from Claude Code: the Arianet remote MCP server (OAuth) plus skills for building and deploying apps on Arianet BaaS.",
+  "author": {
+    "name": "Arianet",
+    "email": "support@ariaservice.net",
+    "url": "https://ariaservice.net"
+  },
+  "homepage": "https://docs.ariaservice.net/en/ai-assistants",
+  "repository": "https://github.com/ariaservice/arianet-ai",
+  "license": "MIT",
+  "keywords": ["arianet", "ariaservice", "cloud", "baas", "postgres", "deploy", "vps", "mcp"],
+  "icon": "./logo.png",
+  "documentationUrl": "https://docs.ariaservice.net/en/ai-assistants",
+  "supportUrl": "https://ariaservice.net/contact",
+  "privacyPolicyUrl": "https://ariaservice.net/privacy",
+  "termsOfServiceUrl": "https://ariaservice.net/terms",
+  "network": {
+    "hosts": ["mcp.ariaservice.net", "auth.ariaservice.net", "docs.ariaservice.net"]
+  }
+}

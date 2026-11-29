@@ -1,0 +1,11 @@
+{
+  "name": "arianet",
+  "version": "0.1.0",
+  "description": "Arianet cloud for Gemini CLI: the Arianet remote MCP server (OAuth) plus context for building and deploying on Arianet BaaS.",
+  "mcpServers": {
+    "arianet": {
+      "httpUrl": "https://mcp.ariaservice.net/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

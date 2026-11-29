@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "arianet": {
+      "type": "http",
+      "url": "https://mcp.ariaservice.net/mcp"
+    }
+  }
+}
