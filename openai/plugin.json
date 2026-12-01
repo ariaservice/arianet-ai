@@ -1,0 +1,65 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "arianet",
+  "version": "1.0.0",
+  "description": "Connect ChatGPT to your Arianet cloud account: see your servers, hosting accounts and BaaS projects, understand your balance, charges and invoices, and get a full brief of a BaaS project before writing code for it. Sign-in is OAuth on the Arianet panel; you choose the account and the permissions, and can revoke the connection at any time.",
+  "author": {
+    "name": "Ariaservice",
+    "email": "support@ariaservice.net",
+    "url": "https://ariaservice.net"
+  },
+  "homepage": "https://docs.ariaservice.net/en/ai-assistants",
+  "repository": "https://github.com/ariaservice/arianet-ai",
+  "license": "MIT",
+  "keywords": [
+    "arianet",
+    "ariaservice",
+    "cloud",
+    "vps",
+    "hosting",
+    "baas",
+    "billing",
+    "invoices"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Arianet",
+        "shortDescription": "Your Arianet cloud in ChatGPT",
+        "longDescription": "Arianet is a cloud provider (cloud servers, VPS, dedicated servers, shared hosting, domains and Arianet BaaS). This app connects ChatGPT to your own Arianet account.\n\nWhat you can ask:\n- Which servers, hosting accounts and BaaS projects you have, and their status, region and addresses.\n- Your wallet balance, what you spent in a period and on which service, and an invoice or a charge explained line by line.\n- A brief of a BaaS project (endpoint, region, enabled features, repository layout) before writing code for it, and the status and logs of its deployments.\n- Only if you grant wider permissions when connecting: deploy a BaaS site, run its migrations, or power a server on or off, each confirmed by you first.\n\nHow it is kept safe:\n- You sign in on the Arianet panel with OAuth; ChatGPT never sees your password. You choose the account and the permission level, and \"View only\" is the default.\n- Nothing is bought or paid for in ChatGPT: orders and payments are made by you in the Arianet panel.\n- Actions that change or delete something are confirmed by you first; secrets (passwords, keys, tokens) are never returned to ChatGPT.\n- Every action appears in your account's activity log, and you can narrow or revoke the connection at any time under AI connections in the panel.\n\nAnswers follow the language you write in, Persian or English.",
+        "developerName": "Ariaservice",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://ariaservice.net",
+        "supportURL": "https://docs.ariaservice.net/en/ai-assistants#support",
+        "privacyPolicyURL": "https://docs.ariaservice.net/en/legal/ai-connector-privacy",
+        "termsOfServiceURL": "https://docs.ariaservice.net/en/legal/ai-connector-terms",
+        "defaultPrompt": [
+          "Show my Arianet servers with their status and region",
+          "What is my Arianet balance and what did I spend this month?",
+          "Explain my latest Arianet invoice line by line"
+        ],
+        "brandColor": "#1D4ED8",
+        "brandColorDark": "#60A5FA",
+        "composerIcon": "./assets/composer-icon.png",
+        "composerIconDark": "./assets/composer-icon-dark.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png"
+      },
+      "review": {
+        "commerce": false
+      },
+      "publication": {
+        "translations": {
+          "fa-IR": {
+            "subtitle": "حساب ابری آریانت در ChatGPT",
+            "description": "ChatGPT را به حساب ابری آریانت خودتان وصل کنید: سرورها، هاست‌ها و پروژه‌های BaaS و وضعیتشان را ببینید، موجودی، هزینه‌ها و فاکتورها را خط به خط توضیح بگیرید و پیش از نوشتن کد، خلاصهٔ کامل یک پروژهٔ BaaS را بگیرید.\n\nورود با OAuth در پنل آریانت است و رمز عبور شما به ChatGPT نمی‌رسد. حساب و سطح دسترسی را خودتان انتخاب می‌کنید (پیش‌فرض «فقط مشاهده») و هر وقت بخواهید اتصال را در پنل، بخش اتصال‌های هوش مصنوعی، محدود یا قطع می‌کنید. در ChatGPT چیزی خریده یا پرداخت نمی‌شود؛ سفارش و پرداخت را خودتان در پنل آریانت انجام می‌دهید. هر کاری که دستیار انجام دهد در گزارش فعالیت حسابتان ثبت می‌شود."
+          }
+        }
+      }
+    }
+  }
+}

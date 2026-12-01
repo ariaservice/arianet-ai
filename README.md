@@ -118,6 +118,7 @@ automatic (dynamic client registration or a client ID metadata document); no cli
 | `plugins/arianet/` | The `arianet` Claude Code plugin: `.mcp.json` (remote server) and skills |
 | `gemini-extension.json`, `GEMINI.md` | Gemini CLI extension |
 | `server.json` | Entry for the official MCP Registry (`net.ariaservice/arianet`) |
+| `openai/`, `submission/` | The package for the ChatGPT plugin directory and its review material ([submission/README.md](submission/README.md)) |
 | `assets/` | Arianet logo in square PNG sizes |
 
 ## Support and policies
