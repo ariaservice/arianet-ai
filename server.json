@@ -4,14 +4,30 @@
   "title": "Arianet",
   "description": "Arianet cloud: servers, VPS, hosting, BaaS, costs and the full Arianet API, with OAuth sign-in.",
   "version": "0.1.0",
-  "websiteUrl": "https://docs.ariaservice.net/en/ai-assistants",
+  "websiteUrl": "https://ariaservice.net",
   "icons": [
     {
-      "src": "https://raw.githubusercontent.com/ariaservice/arianet-ai/main/assets/arianet-512.png",
+      "src": "https://mcp.ariaservice.net/icon-512.png",
       "mimeType": "image/png",
       "sizes": [
         "512x512"
       ]
+    },
+    {
+      "src": "https://mcp.ariaservice.net/icon-light-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ],
+      "theme": "light"
+    },
+    {
+      "src": "https://mcp.ariaservice.net/icon-dark-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ],
+      "theme": "dark"
     }
   ],
   "remotes": [

@@ -2,7 +2,7 @@
   "name": "arianet",
   "description": "Official Arianet plugins for Claude Code: connect your Arianet cloud account and build and deploy on Arianet BaaS.",
   "owner": {
-    "name": "Arianet",
+    "name": "Ariaservice",
     "email": "support@ariaservice.net",
     "url": "https://ariaservice.net"
   },
