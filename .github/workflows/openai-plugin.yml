@@ -1,0 +1,75 @@
+name: ChatGPT plugin package
+
+# Builds the Arianet plugin ZIP for the ChatGPT plugin directory from openai/ and submission/
+# (tools/build-openai-plugin.py). Every push and pull request validates it and keeps the ZIP as a
+# build artifact. Run it by hand (Actions -> ChatGPT plugin package -> Run workflow) with the demo
+# recording URL to get the ZIP to upload, attached to a GitHub release openai-plugin-v<version>.
+
+on:
+  push:
+    branches: [main]
+    paths: ['openai/**', 'submission/**', 'tools/build-openai-plugin.py', '.github/workflows/openai-plugin.yml']
+  pull_request:
+    paths: ['openai/**', 'submission/**', 'tools/build-openai-plugin.py', '.github/workflows/openai-plugin.yml']
+  workflow_dispatch:
+    inputs:
+      demo_recording_url:
+        description: 'Demo recording URL (https, publicly viewable); required by OpenAI for review'
+        required: true
+      countries:
+        description: 'Availability: ISO codes (e.g. "US GB DE"), "ALL" for no restriction, empty to keep the dashboard setting'
+        required: false
+        default: ''
+      release:
+        description: 'Attach the ZIP to a GitHub release openai-plugin-v<version>'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate
+        run: python3 -I tools/build-openai-plugin.py --check-only
+
+      - name: Check the public URLs answer
+        run: |
+          set -e
+          for url in $(python3 -I -c 'import json;i=json.load(open("openai/plugin.json"))["extensions"]["com.openai"]["interface"];print(" ".join(i[k].split("#")[0] for k in ("websiteURL","supportURL","privacyPolicyURL","termsOfServiceURL")))'); do
+            code=$(curl -sL -o /dev/null -w '%{http_code}' -m 20 "$url")
+            echo "$code $url"
+            [ "$code" = 200 ] || echo "::warning::$url answers $code"
+          done
+
+      - name: Build
+        env:
+          DEMO_RECORDING_URL: ${{ inputs.demo_recording_url }}
+          PUBLICATION_COUNTRIES: ${{ inputs.countries }}
+        run: |
+          zip=$(python3 -I tools/build-openai-plugin.py | tail -1)
+          echo "ZIP=$zip" >> "$GITHUB_ENV"
+          echo "VERSION=$(python3 -I -c 'import json;print(json.load(open("openai/plugin.json"))["version"])')" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arianet-chatgpt-${{ env.VERSION }}
+          path: ${{ env.ZIP }}
+
+      - name: Release
+        if: github.event_name == 'workflow_dispatch' && inputs.release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="openai-plugin-v$VERSION"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$ZIP" --clobber
+          else
+            gh release create "$tag" "$ZIP" --target "$GITHUB_SHA" --title "ChatGPT plugin $VERSION" --notes-file submission/release-notes.md
+          fi

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "arianet": {
+      "type": "streamable-http",
+      "url": "https://mcp.ariaservice.net/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "provided",
+              "clientId": "chatgpt-directory",
+              "tokenEndpointAuthMethod": "none"
+            },
+            "authorizationServerBase": "https://auth.ariaservice.net",
+            "authorizationUrl": "https://auth.ariaservice.net/oauth/authorize",
+            "tokenUrl": "https://auth.ariaservice.net/oauth/token",
+            "resource": "https://mcp.ariaservice.net/mcp",
+            "baseScopes": [
+              "baas:projects:read",
+              "balance:read",
+              "baremetal:servers:read",
+              "cloud:servers:read",
+              "firewalls:read",
+              "hosting:accounts:read",
+              "invoices:read",
+              "os:read",
+              "plans:read",
+              "regions:read",
+              "servers:read",
+              "sms:lines:read",
+              "sms:messages:read",
+              "sms:templates:read",
+              "ssh-keys:read",
+              "vps:servers:read"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

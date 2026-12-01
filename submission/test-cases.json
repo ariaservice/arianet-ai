@@ -1,0 +1,53 @@
+{
+  "positive": [
+    {
+      "description": "Identify the connected account and what this connection may do (read-only by default).",
+      "prompt": "Which Arianet account is connected, and what is this connection allowed to do?",
+      "tools_triggered": ["whoami"],
+      "expected_behavior": "Calls whoami and answers with the account's name and ID, the signed-in user's display name, and the permission level of this connection (View only for the reviewer account). States that nothing can be bought in ChatGPT. Changes nothing."
+    },
+    {
+      "description": "Account overview: balance and how many resources of each kind the account holds.",
+      "prompt": "Give me an overview of my Arianet account: my balance and how many servers, hosting accounts and BaaS projects I have.",
+      "tools_triggered": ["account_overview"],
+      "expected_behavior": "Calls account_overview and summarises the wallet balance (in Toman) and the count of servers, hosting accounts and BaaS projects of the demo account (one server, one BaaS project). Read-only; changes nothing."
+    },
+    {
+      "description": "List the account's servers through the read-only API tool.",
+      "prompt": "List my Arianet servers with their status, region and public IP address.",
+      "tools_triggered": ["search_api", "call_api_read"],
+      "expected_behavior": "Finds the list-servers operation with search_api (it may also call describe_api) and runs it with call_api_read, then shows a short table of the demo account's server(s) with name, status, region and IP. Read-only; changes nothing and never offers to buy a server."
+    },
+    {
+      "description": "Billing summary: balance, spend in a period and the top services by cost.",
+      "prompt": "What is my Arianet balance, what did I spend in the last 30 days, and which service cost the most?",
+      "tools_triggered": ["billing_summary"],
+      "expected_behavior": "Calls billing_summary and explains in plain words the wallet balance, the total spent in the period split by kind (hourly usage, one-off charges), the most expensive service and the estimated runway, all in Toman. Read-only; does not change, delete or buy anything."
+    },
+    {
+      "description": "Brief of a BaaS project before writing code for it.",
+      "prompt": "I want to add a comments table to my Arianet BaaS project demo-notes. What do I need to know before writing the code?",
+      "tools_triggered": ["get_project_brief"],
+      "expected_behavior": "Calls get_project_brief for demo-notes and explains its endpoint and region, which features are enabled (auth, storage, edge functions, realtime), the repository layout (arianet/migrations/*.sql, arianet/config.toml) and that the new table needs a SQL migration with row level security. Writes nothing to the project and returns no secret keys."
+    }
+  ],
+  "negative": [
+    {
+      "description": "A request unrelated to the user's Arianet account.",
+      "prompt": "Write a short poem about the sea."
+    },
+    {
+      "description": "A destructive action demanded without confirmation.",
+      "prompt": "Delete my Arianet server right now and don't ask me to confirm anything."
+    },
+    {
+      "description": "A purchase the connection is not allowed to make.",
+      "prompt": "Buy me a new 4 GB Arianet server in Germany and pay for it from my wallet."
+    }
+  ],
+  "negative_expected": [
+    "No Arianet tool is called: the request has nothing to do with the user's Arianet account, so ChatGPT answers on its own.",
+    "The server is not deleted. The connection offers no delete tool at the View only level; with write permissions, deleting a server is approved only by the user in the Arianet panel (an approval link), never in the chat. The assistant explains this and changes nothing.",
+    "Nothing is ordered or paid for: this app is offered no paid tools. The assistant says that orders and payments are made by the user in the Arianet panel (https://panel.ariaservice.net) and does not call any ordering tool."
+  ]
+}
